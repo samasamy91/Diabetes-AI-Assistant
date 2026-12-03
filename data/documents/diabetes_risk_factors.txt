@@ -1,0 +1,57 @@
+# Diabetes Risk Factors
+
+## What Are Diabetes Risk Factors?
+
+Risk factors are characteristics, conditions, or behaviors that may increase a person's likelihood of developing diabetes.
+
+Having one or more risk factors does not mean that a person definitely has or will develop diabetes.
+
+## Risk Factors for Type 2 Diabetes
+
+### 1. Overweight and Obesity
+Excess body fat, particularly around the abdomen, is associated with an increased risk of insulin resistance.
+
+### 2. Physical Inactivity
+A lack of regular physical activity may increase the risk of developing type 2 diabetes.
+
+### 3. Family History
+Having a parent, brother, or sister with type 2 diabetes can increase a person's risk.
+
+### 4. Age
+The risk of type 2 diabetes generally increases with age, although it can also occur in younger people.
+
+### 5. High Blood Pressure
+High blood pressure is associated with an increased risk of type 2 diabetes and cardiovascular disease.
+
+### 6. Abnormal Cholesterol Levels
+Low HDL cholesterol and high triglyceride levels are associated with increased metabolic risk.
+
+### 7. History of Gestational Diabetes
+People who previously developed diabetes during pregnancy have a higher risk of developing type 2 diabetes later.
+
+### 8. Prediabetes
+Prediabetes means blood glucose levels are higher than normal but not high enough to meet the diagnostic criteria for diabetes.
+
+## Risk Factors for Type 1 Diabetes
+
+Type 1 diabetes is an autoimmune condition. Factors associated with its development include:
+- Genetic susceptibility.
+- Family history.
+- Environmental factors that researchers continue to study.
+
+Lifestyle choices do not directly cause type 1 diabetes.
+
+## Risk Assessment Considerations
+
+A general diabetes risk assessment may consider:
+- Age.
+- Body mass index (BMI).
+- Family history.
+- Physical activity.
+- Blood pressure.
+- Blood glucose measurements.
+- History of gestational diabetes.
+
+## Important Note
+
+Risk factors are not diagnostic criteria. A risk prediction model can estimate statistical risk but cannot confirm whether someone has diabetes. Diagnosis requires appropriate medical evaluation and laboratory testing.

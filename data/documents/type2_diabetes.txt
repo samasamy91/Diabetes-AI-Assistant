@@ -1,0 +1,70 @@
+# Type 2 Diabetes
+
+## What Is Type 2 Diabetes?
+
+Type 2 diabetes is a chronic metabolic condition in which the body does not use insulin effectively (insulin resistance) and may not produce enough insulin to maintain normal blood glucose levels.
+
+It is the most common type of diabetes.
+
+## Causes and Risk Factors
+
+Several factors may increase the likelihood of developing type 2 diabetes:
+- Overweight or obesity.
+- Physical inactivity.
+- Family history of diabetes.
+- Increasing age.
+- Prediabetes.
+- High blood pressure.
+- Abnormal cholesterol levels.
+- History of gestational diabetes.
+
+Type 2 diabetes can also occur in people who are not overweight.
+
+## Common Symptoms
+
+Symptoms may develop gradually and include:
+- Increased thirst.
+- Frequent urination.
+- Increased hunger.
+- Fatigue.
+- Blurred vision.
+- Slow wound healing.
+- Frequent infections.
+- Tingling or numbness in the hands or feet.
+
+Some people have no noticeable symptoms.
+
+## Complications
+
+Long-term elevated blood glucose may increase the risk of:
+- Heart disease.
+- Stroke.
+- Kidney disease.
+- Eye disease.
+- Nerve damage.
+- Foot problems.
+
+## Prevention and Risk Reduction
+
+Lifestyle changes may help prevent or delay type 2 diabetes in people at increased risk.
+
+These may include:
+- Maintaining a healthy weight.
+- Participating in regular physical activity.
+- Eating a balanced diet.
+- Avoiding tobacco.
+- Attending recommended health checkups.
+
+## Treatment and Management
+
+Management depends on the individual and may include:
+- Healthy eating.
+- Regular physical activity.
+- Blood glucose monitoring.
+- Oral or injectable medications when prescribed.
+- Insulin when needed.
+- Regular medical follow-up.
+
+## Important Note
+
+Type 2 diabetes is a medical condition that requires professional evaluation and management. A machine-learning prediction or questionnaire cannot confirm a diagnosis.

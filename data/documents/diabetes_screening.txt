@@ -1,0 +1,66 @@
+# Diabetes Screening and Diagnosis
+
+## What Is Diabetes Screening?
+
+Diabetes screening involves testing people who may not have noticeable symptoms to identify whether they have diabetes or prediabetes.
+
+Screening can help identify elevated blood glucose levels earlier.
+
+## Common Diabetes Tests
+
+### 1. A1C Test
+The A1C test measures average blood glucose levels over approximately the previous three months.
+
+Common diagnostic ranges for non-pregnant adults are:
+
+- Normal: Below 5.7%.
+- Prediabetes: 5.7% to 6.4%.
+- Diabetes: 6.5% or higher.
+
+### 2. Fasting Plasma Glucose Test
+
+This test measures blood glucose after at least eight hours without eating.
+
+Common diagnostic ranges are:
+
+- Normal: Below 100 mg/dL.
+- Prediabetes: 100 to 125 mg/dL.
+- Diabetes: 126 mg/dL or higher.
+
+### 3. Oral Glucose Tolerance Test (OGTT)
+
+This test measures blood glucose before and after drinking a glucose-containing liquid.
+
+For the two-hour result in a non-pregnant adult:
+
+- Normal: Below 140 mg/dL.
+- Prediabetes: 140 to 199 mg/dL.
+- Diabetes: 200 mg/dL or higher.
+
+### 4. Random Plasma Glucose Test
+
+A random plasma glucose test measures blood glucose at any time, regardless of when the person last ate.
+
+A result of 200 mg/dL or higher may indicate diabetes when accompanied by classic symptoms of hyperglycemia or a hyperglycemic crisis.
+
+## Who May Need Screening?
+
+Screening may be considered for people with factors such as:
+- Overweight or obesity.
+- Family history of type 2 diabetes.
+- Physical inactivity.
+- High blood pressure.
+- History of gestational diabetes.
+- Other recognized risk factors.
+
+A healthcare professional can determine the appropriate screening schedule.
+
+## Confirmation of Diagnosis
+
+In many cases, an abnormal result needs confirmation with repeat testing unless the clinical situation clearly establishes the diagnosis.
+
+Different tests may be appropriate in different circumstances, including pregnancy and suspected type 1 diabetes.
+
+## Important Note
+
+The values in this document are general reference thresholds for non-pregnant adults. A healthcare professional must interpret test results in context. This document is educational and is not a diagnostic tool.
