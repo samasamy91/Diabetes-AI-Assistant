@@ -59,8 +59,7 @@ def main():
                 "iteration": 0,
                 "logs": []
             })
-
-            # Save the complete conversation, including tool calls/results
+            
             conversation_history = result["messages"]
 
             # Get the latest assistant response
