@@ -18,9 +18,7 @@ embedding_function = (
 
 
 # Connect to persistent ChromaDB
-client = chromadb.PersistentClient(
-    path=str(CHROMA_DIR)
-)
+client = chromadb.PersistentClient(path=str(CHROMA_DIR))
 
 
 # Load existing collection

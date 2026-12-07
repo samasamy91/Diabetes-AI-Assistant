@@ -1,4 +1,3 @@
-
 import joblib
 import pandas as pd
 import numpy as np
@@ -35,9 +34,7 @@ ZERO_AS_MISSING = [
 
 
 if not MODEL_PATH.exists():
-    raise FileNotFoundError(
-        f"Trained model not found: {MODEL_PATH}"
-    )
+    raise FileNotFoundError(f"Trained model not found: {MODEL_PATH}")
 
 model = joblib.load(MODEL_PATH)
 
@@ -69,16 +66,10 @@ def predict_diabetes_risk(input_features: dict) -> dict:
     try:
 
         # Create input DataFrame
-        input_df = pd.DataFrame(
-            [[input_features[feature] for feature in FEATURE_NAMES]],
-            columns=FEATURE_NAMES
-        )
+        input_df = pd.DataFrame([[input_features[feature] for feature in FEATURE_NAMES]], columns=FEATURE_NAMES)
 
         # Convert values to numeric
-        input_df = input_df.apply(
-            pd.to_numeric,
-            errors="coerce"
-        )
+        input_df = input_df.apply(pd.to_numeric, errors="coerce")
 
         # Validate invalid values
         if input_df.isnull().any().any():
@@ -93,21 +84,14 @@ def predict_diabetes_risk(input_features: dict) -> dict:
                 "error": "Input contains non-finite values."
             }
 
-        # Replace medically invalid zero measurements
-        # with NaN so the trained pipeline can impute them.
-        input_df[ZERO_AS_MISSING] = (
-            input_df[ZERO_AS_MISSING].replace(0, np.nan)
-        )
+        # Replace medically invalid zero measurements with NaN so the trained pipeline can impute them.
+        input_df[ZERO_AS_MISSING] = (input_df[ZERO_AS_MISSING].replace(0, np.nan))
 
         # Predict class
-        prediction = int(
-            model.predict(input_df)[0]
-        )
+        prediction = int(model.predict(input_df)[0])
 
         # Predict probability
-        probability = float(
-            model.predict_proba(input_df)[0][1]
-        )
+        probability = float(model.predict_proba(input_df)[0][1])
 
         return {
             "success": True,

@@ -154,7 +154,8 @@ Project/
 │   └── graph_tool.py
 │
 ├── data/
-│   └── diabetes_documents/
+│   └── documents/
+│   └── diabetes.csv
 │
 ├── artifacts/
 │   ├── diabetes_random_forest.joblib
@@ -178,6 +179,7 @@ Project/
 │   └── agent_logs.jsonl
 │
 ├── main.py
+├── app.py
 ├── .env
 ├── .gitignore
 └── README.md
@@ -202,6 +204,7 @@ Project/
 | LLM Integration | LangChain |
 | Local LLM | Ollama - Llama 3.2 |
 | Testing | Unittest |
+| GUI | Streamlit |
 
 ---
 

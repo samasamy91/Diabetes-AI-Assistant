@@ -49,9 +49,7 @@ def main():
             continue
 
         # Add the new message without discarding previous turns
-        conversation_history.append(
-            HumanMessage(content=user_input)
-        )
+        conversation_history.append(HumanMessage(content=user_input))
 
         try:
             result = agent_graph.invoke({

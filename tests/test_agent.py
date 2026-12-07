@@ -11,9 +11,7 @@ from langchain_core.messages import (
 )
 
 
-# --------------------------------------------------
 # Fake LLMs and tools
-# --------------------------------------------------
 
 class FakeTool:
     """A fake tool that can return a result or raise an error."""
@@ -79,9 +77,7 @@ class FakeFinalLLM:
         )
 
 
-# --------------------------------------------------
 # Test cases
-# --------------------------------------------------
 
 class TestDiabetesAgent(unittest.TestCase):
 

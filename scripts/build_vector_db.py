@@ -1,18 +1,11 @@
-
-# ==========================================
 # Diabetes Vector Database Builder
-# ==========================================
 
 from pathlib import Path
-
 import chromadb
-
 from chromadb.utils import embedding_functions
 
 
-# ==========================================
 # 1. Project Paths and Configuration
-# ==========================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -28,23 +21,16 @@ CHUNK_SIZE = 500
 
 CHUNK_OVERLAP = 100
 
-
-# ==========================================
 # 2. Load Documents
-# ==========================================
 
 def load_documents():
 
     if not DOCUMENTS_DIR.exists():
-        raise FileNotFoundError(
-            f"Documents directory not found: {DOCUMENTS_DIR}"
-        )
+        raise FileNotFoundError(f"Documents directory not found: {DOCUMENTS_DIR}")
 
     documents = []
 
-    for file_path in sorted(
-        DOCUMENTS_DIR.glob("*.txt")
-    ):
+    for file_path in sorted(DOCUMENTS_DIR.glob("*.txt")):
 
         with open(
             file_path,
@@ -76,27 +62,15 @@ def load_documents():
 
     return documents
 
-
-# ==========================================
 # 3. Split Documents into Chunks
-# ==========================================
 
-def split_text(
-    text,
-    chunk_size=CHUNK_SIZE,
-    overlap=CHUNK_OVERLAP
-):
+def split_text(text, chunk_size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
 
     if chunk_size <= 0:
-        raise ValueError(
-            "Chunk size must be positive."
-        )
+        raise ValueError("Chunk size must be positive.")
 
     if overlap < 0 or overlap >= chunk_size:
-        raise ValueError(
-            "Overlap must be non-negative "
-            "and smaller than chunk size."
-        )
+        raise ValueError("Overlap must be non-negative and smaller than chunk size.")
 
     chunks = []
 
@@ -115,10 +89,7 @@ def split_text(
 
     return chunks
 
-
-# ==========================================
 # 4. Process All Documents
-# ==========================================
 
 def create_chunks(documents):
 
@@ -151,10 +122,7 @@ def create_chunks(documents):
 
     return all_chunks
 
-
-# ==========================================
 # 5. Initialize Embedding Model
-# ==========================================
 
 def initialize_embedding_function():
 
@@ -168,10 +136,7 @@ def initialize_embedding_function():
 
     return embedding_function
 
-
-# ==========================================
 # 6. Create ChromaDB Collection
-# ==========================================
 
 def create_collection(embedding_function):
 
@@ -202,10 +167,7 @@ def create_collection(embedding_function):
 
     return collection
 
-
-# ==========================================
 # 7. Generate IDs, Texts and Metadata
-# ==========================================
 
 def prepare_records(all_chunks):
 
@@ -235,10 +197,7 @@ def prepare_records(all_chunks):
 
     return ids, texts, metadatas
 
-
-# ==========================================
 # 8. Store Embeddings in ChromaDB
-# ==========================================
 
 def store_embeddings(collection, all_chunks):
 
@@ -267,10 +226,7 @@ def store_embeddings(collection, all_chunks):
 
     return collection
 
-
-# ==========================================
 # 9. Verify Vector Database
-# ==========================================
 
 def verify_database(collection):
 
@@ -288,10 +244,7 @@ def verify_database(collection):
 
         print("\n", document[:200])
 
-
-# ==========================================
 # 10. Main Execution
-# ==========================================
 
 def main():
 

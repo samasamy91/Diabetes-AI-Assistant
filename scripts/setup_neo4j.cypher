@@ -1,12 +1,6 @@
-
-// ==========================================
 // Diabetes Knowledge Graph Setup
-// ==========================================
 
-
-// ==========================================
 // 1. Create Conditions
-// ==========================================
 
 MERGE (diabetes:Condition {
     name: "Diabetes"
@@ -25,9 +19,7 @@ MERGE (prediabetes:Condition {
 })
 
 
-// ==========================================
 // 2. Create Condition Relationships
-// ==========================================
 
 MATCH (type1:Condition {name: "Type 1 Diabetes"})
 MATCH (diabetes:Condition {name: "Diabetes"})
@@ -38,9 +30,7 @@ MATCH (diabetes:Condition {name: "Diabetes"})
 MERGE (type2)-[:IS_TYPE_OF]->(diabetes)
 
 
-// ==========================================
 // 3. Create Symptoms
-// ==========================================
 
 MERGE (:Symptom {
     name: "Frequent Urination"
@@ -67,9 +57,7 @@ MERGE (:Symptom {
 })
 
 
-// ==========================================
 // 4. Link Diabetes to Symptoms
-// ==========================================
 
 MATCH (diabetes:Condition {name: "Diabetes"})
 MATCH (symptom:Symptom)
@@ -77,9 +65,7 @@ MATCH (symptom:Symptom)
 MERGE (diabetes)-[:HAS_SYMPTOM]->(symptom)
 
 
-// ==========================================
 // 5. Create Risk Factors
-// ==========================================
 
 MERGE (:RiskFactor {
     name: "Overweight or Obesity"
@@ -101,10 +87,7 @@ MERGE (:RiskFactor {
     name: "History of Gestational Diabetes"
 })
 
-
-// ==========================================
 // 6. Link Type 2 Diabetes to Risk Factors
-// ==========================================
 
 MATCH (type2:Condition {name: "Type 2 Diabetes"})
 MATCH (risk:RiskFactor)
@@ -112,9 +95,7 @@ MATCH (risk:RiskFactor)
 MERGE (type2)-[:ASSOCIATED_WITH_RISK_FACTOR]->(risk)
 
 
-// ==========================================
 // 7. Create Screening Tests
-// ==========================================
 
 MERGE (:ScreeningTest {
     name: "A1C Test"
@@ -133,9 +114,7 @@ MERGE (:ScreeningTest {
 })
 
 
-// ==========================================
 // 8. Link Diabetes to Screening Tests
-// ==========================================
 
 MATCH (diabetes:Condition {name: "Diabetes"})
 MATCH (test:ScreeningTest)
@@ -143,9 +122,7 @@ MATCH (test:ScreeningTest)
 MERGE (diabetes)-[:SCREENED_BY]->(test)
 
 
-// ==========================================
 // 9. Link Prediabetes to Screening Tests
-// ==========================================
 
 MATCH (prediabetes:Condition {name: "Prediabetes"})
 
@@ -168,9 +145,7 @@ MERGE (prediabetes)-[:SCREENED_BY]->(fasting)
 MERGE (prediabetes)-[:SCREENED_BY]->(ogtt)
 
 
-// ==========================================
 // 10. Create Complications
-// ==========================================
 
 MERGE (:Complication {
     name: "Heart Disease"
@@ -189,9 +164,7 @@ MERGE (:Complication {
 })
 
 
-// ==========================================
 // 11. Link Diabetes to Complications
-// ==========================================
 
 MATCH (diabetes:Condition {name: "Diabetes"})
 MATCH (complication:Complication)
@@ -199,9 +172,7 @@ MATCH (complication:Complication)
 MERGE (diabetes)-[:MAY_INCREASE_RISK_OF]->(complication)
 
 
-// ==========================================
 // 12. Verify Node Statistics
-// ==========================================
 
 MATCH (n)
 
@@ -212,9 +183,7 @@ RETURN
 ORDER BY node_type;
 
 
-// ==========================================
 // 13. Verify Relationship Statistics
-// ==========================================
 
 MATCH ()-[r]->()
 
@@ -225,9 +194,7 @@ RETURN
 ORDER BY relationship_type;
 
 
-// ==========================================
 // 14. Verify Total Graph Size
-// ==========================================
 
 MATCH (n)
 

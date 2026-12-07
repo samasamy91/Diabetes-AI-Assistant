@@ -1,7 +1,4 @@
-
-# ==========================================
 # Diabetes ML Model Training Script
-# ==========================================
 
 import json
 from pathlib import Path
@@ -25,10 +22,7 @@ from sklearn.metrics import (
     classification_report
 )
 
-
-# ==========================================
 # 1. Project Paths
-# ==========================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -42,10 +36,7 @@ METRICS_PATH = ARTIFACTS_DIR / "evaluation_metrics.json"
 
 RANDOM_STATE = 42
 
-
-# ==========================================
 # 2. Load Dataset
-# ==========================================
 
 def load_dataset():
 
@@ -74,17 +65,12 @@ def load_dataset():
 
     return df
 
-
-# ==========================================
 # 3. Prepare Features and Target
-# ==========================================
 
 def prepare_data(df):
 
     if "Outcome" not in df.columns:
-        raise ValueError(
-            "The dataset must contain an Outcome column."
-        )
+        raise ValueError("The dataset must contain an Outcome column.")
 
     X = df.drop(columns=["Outcome"]).copy()
     y = df["Outcome"].copy()
@@ -101,13 +87,11 @@ def prepare_data(df):
     ]
 
     if list(X.columns) != expected_features:
-        raise ValueError(
-            "Dataset feature columns do not match "
+        raise ValueError("Dataset feature columns do not match "
             f"the expected order: {expected_features}"
         )
 
-    # Columns where zero is considered
-    # an invalid measurement.
+    # Columns where zero is considered an invalid measurement.
 
     zero_as_missing = [
         "Glucose",
@@ -119,30 +103,17 @@ def prepare_data(df):
 
     # Replace invalid zeros with NaN.
 
-    X[zero_as_missing] = X[zero_as_missing].replace(
-        0,
-        np.nan
-    )
+    X[zero_as_missing] = X[zero_as_missing].replace(0, np.nan)
 
     print("\nMissing values after zero handling:")
     print(X.isnull().sum())
 
     return X, y
 
-
-# ==========================================
 # 4. Split Dataset
-# ==========================================
 
 def split_dataset(X, y):
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X,
-        y,
-        test_size=0.20,
-        random_state=RANDOM_STATE,
-        stratify=y
-    )
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=RANDOM_STATE, stratify=y)
 
     print("\n========== DATA SPLIT ==========")
 
@@ -151,10 +122,7 @@ def split_dataset(X, y):
 
     return X_train, X_test, y_train, y_test
 
-
-# ==========================================
 # 5. Build and Train Model
-# ==========================================
 
 def train_model(X_train, y_train):
 
@@ -187,10 +155,7 @@ def train_model(X_train, y_train):
 
     return rf_pipeline
 
-
-# ==========================================
 # 6. Evaluate Model
-# ==========================================
 
 def evaluate_model(model, X_test, y_test):
 
@@ -233,17 +198,11 @@ def evaluate_model(model, X_test, y_test):
 
     return metrics
 
-
-# ==========================================
 # 7. Save Model and Metrics
-# ==========================================
 
 def save_artifacts(model, metrics):
 
-    ARTIFACTS_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
     # Save trained model.
 
@@ -256,19 +215,12 @@ def save_artifacts(model, metrics):
 
     with open(METRICS_PATH, "w", encoding="utf-8") as file:
 
-        json.dump(
-            metrics,
-            file,
-            indent=4
-        )
+        json.dump(metrics, file, indent=4)
 
     print("\nEvaluation metrics saved successfully!")
     print("Metrics path:", METRICS_PATH)
 
-
-# ==========================================
 # 8. Verify Saved Model
-# ==========================================
 
 def verify_saved_model(X_test, y_test):
 
@@ -290,10 +242,7 @@ def verify_saved_model(X_test, y_test):
 
     return reloaded_accuracy
 
-
-# ==========================================
 # 9. Main Execution
-# ==========================================
 
 def main():
 

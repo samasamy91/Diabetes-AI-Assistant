@@ -114,17 +114,13 @@ def get_simple_response(user_message: str):
     return None
 
 
-# --------------------------------------------------
 # 1. LLM NODE
-# --------------------------------------------------
 
 def llm_node(state: AgentState):
 
     last_message = state["messages"][-1]
 
-    simple_response = get_simple_response(
-        str(last_message.content)
-    )
+    simple_response = get_simple_response(str(last_message.content))
 
     if simple_response:
 
@@ -147,9 +143,7 @@ def llm_node(state: AgentState):
 
     current_iteration = state.get("iteration", 0) + 1
 
-    messages = [
-        SystemMessage(content=SYSTEM_PROMPT)
-    ] + state["messages"]
+    messages = [SystemMessage(content=SYSTEM_PROMPT)] + state["messages"]
 
     response = llm_with_tools.invoke(messages)
 
@@ -159,13 +153,9 @@ def llm_node(state: AgentState):
 
         action = "tool_call"
 
-        selected_tools = [
-            call["name"] for call in tool_calls
-        ]
+        selected_tools = [call["name"] for call in tool_calls]
 
-        tool_inputs = [
-            call["args"] for call in tool_calls
-        ]
+        tool_inputs = [call["args"] for call in tool_calls]
 
     else:
 
@@ -179,9 +169,7 @@ def llm_node(state: AgentState):
         "action": action,
         "selected_tools": selected_tools,
         "tool_inputs": tool_inputs,
-        "response": (
-            response.content if not tool_calls else None
-        )
+        "response": (response.content if not tool_calls else None)
     }
 
     updated_logs = state.get("logs", []) + [log_entry]
@@ -195,9 +183,7 @@ def llm_node(state: AgentState):
     }
 
 
-# --------------------------------------------------
 # 2. TOOL NODE
-# --------------------------------------------------
 
 def tool_node(state: AgentState):
 
@@ -220,9 +206,7 @@ def tool_node(state: AgentState):
             selected_tool = tool_map.get(tool_name)
 
             if selected_tool is None:
-                raise ValueError(
-                    f"Unknown tool: {tool_name}"
-                )
+                raise ValueError(f"Unknown tool: {tool_name}")
 
             # Normalize missing ML values
             if tool_name == "diabetes_risk_prediction":
@@ -243,19 +227,9 @@ def tool_node(state: AgentState):
             if isinstance(result, str):
                 tool_output = result
             else:
-                tool_output = json.dumps(
-                    result,
-                    ensure_ascii=False,
-                    default=str
-                )
+                tool_output = json.dumps(result, ensure_ascii=False, default=str)
 
-            tool_messages.append(
-                ToolMessage(
-                    content=tool_output,
-                    tool_call_id=tool_call_id,
-                    name=tool_name
-                )
-            )
+            tool_messages.append(ToolMessage(content=tool_output, tool_call_id=tool_call_id, name=tool_name))
 
             try:
                 parsed_output = json.loads(tool_output)
@@ -271,18 +245,9 @@ def tool_node(state: AgentState):
                 "error": str(e)
             }
 
-            tool_output = json.dumps(
-                error_result,
-                ensure_ascii=False
-            )
+            tool_output = json.dumps(error_result, ensure_ascii=False)
 
-            tool_messages.append(
-                ToolMessage(
-                    content=tool_output,
-                    tool_call_id=tool_call_id,
-                    name=tool_name
-                )
-            )
+            tool_messages.append(ToolMessage(content=tool_output, tool_call_id=tool_call_id, name=tool_name))
 
             success = False
 
@@ -306,9 +271,7 @@ def tool_node(state: AgentState):
     }
 
 
-# --------------------------------------------------
 # 3. MAXIMUM ITERATION FINAL NODE
-# --------------------------------------------------
 
 def final_node(state: AgentState):
 
@@ -329,9 +292,7 @@ Requirements:
 """
 
     # System instructions must come before conversation messages
-    messages = [
-        SystemMessage(content=final_prompt)
-    ] + state["messages"]
+    messages = [SystemMessage(content=final_prompt)] + state["messages"]
 
     response = llm.invoke(messages)
 
@@ -351,9 +312,7 @@ Requirements:
     }
 
 
-# --------------------------------------------------
 # 4. CONDITIONAL ROUTING
-# --------------------------------------------------
 
 def route_after_llm(state: AgentState):
 
@@ -384,9 +343,7 @@ def route_after_tools(state: AgentState):
     return "final"
 
 
-# --------------------------------------------------
 # 5. BUILD LANGGRAPH
-# --------------------------------------------------
 
 builder = StateGraph(AgentState)
 
@@ -396,8 +353,7 @@ builder.add_node("final", final_node)
 
 builder.add_edge(START, "llm")
 
-builder.add_conditional_edges(
-    "llm",
+builder.add_conditional_edges("llm",
     route_after_llm,
     {
         "tools": "tools",

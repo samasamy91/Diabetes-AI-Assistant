@@ -7,9 +7,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from agent.graph import agent_graph
 
 
-# ============================================================
 # PAGE CONFIGURATION
-# ============================================================
 
 st.set_page_config(
     page_title="Diabetes AI Assistant",
@@ -19,9 +17,7 @@ st.set_page_config(
 )
 
 
-# ============================================================
 # CUSTOM CSS
-# ============================================================
 
 st.markdown(
     """
@@ -54,9 +50,7 @@ st.markdown(
 )
 
 
-# ============================================================
 # HEADER
-# ============================================================
 
 st.markdown(
     """
@@ -72,9 +66,7 @@ st.markdown(
 )
 
 
-# ============================================================
 # SESSION STATE
-# ============================================================
 
 if "chat_display" not in st.session_state:
     st.session_state.chat_display = []
@@ -92,9 +84,7 @@ if "last_iteration" not in st.session_state:
     st.session_state.last_iteration = 0
 
 
-# ============================================================
 # SIDEBAR
-# ============================================================
 
 with st.sidebar:
 
@@ -171,9 +161,7 @@ with st.sidebar:
     )
 
 
-# ============================================================
 # DISPLAY PREVIOUS CONVERSATION
-# ============================================================
 
 for item in st.session_state.chat_display:
 
@@ -196,13 +184,9 @@ for item in st.session_state.chat_display:
                 st.markdown(item["activity"])
 
 
-# ============================================================
 # CHAT INPUT
-# ============================================================
 
-prompt = st.chat_input(
-    "Ask about diabetes or provide prediction features..."
-)
+prompt = st.chat_input("Ask about diabetes or provide prediction features...")
 
 # Handle example question buttons
 if st.session_state.pending_prompt:
@@ -211,9 +195,7 @@ if st.session_state.pending_prompt:
     st.session_state.pending_prompt = None
 
 
-# ============================================================
 # PROCESS USER MESSAGE
-# ============================================================
 
 if prompt:
 
@@ -239,9 +221,7 @@ if prompt:
                 HumanMessage(content=prompt)
             )
 
-            with st.spinner(
-                "The agent is thinking and selecting tools..."
-            ):
+            with st.spinner("The agent is thinking and selecting tools..."):
 
                 # Execute LangGraph
                 result = agent_graph.invoke(
@@ -252,9 +232,7 @@ if prompt:
                     }
                 )
 
-            # ------------------------------------------------
             # GET ITERATION COUNT
-            # ------------------------------------------------
 
             iteration_count = result.get("iteration", 0)
 
@@ -262,22 +240,16 @@ if prompt:
             st.session_state.last_iteration = iteration_count
 
             # Display iteration count for current response
-            st.info(
-                f"🔁 LangGraph Iterations: {iteration_count}"
-            )
+            st.info(f"🔁 LangGraph Iterations: {iteration_count}")
 
-            # ------------------------------------------------
             # UPDATE CONVERSATION HISTORY
-            # ------------------------------------------------
 
             st.session_state.agent_messages = result.get(
                 "messages",
                 st.session_state.agent_messages,
             )
 
-            # ------------------------------------------------
             # FIND FINAL ASSISTANT RESPONSE
-            # ------------------------------------------------
 
             answer = None
 
@@ -308,9 +280,7 @@ if prompt:
             # Display answer
             answer_area.markdown(answer)
 
-            # ------------------------------------------------
             # PROCESS AGENT LOGS
-            # ------------------------------------------------
 
             turn_logs = result.get("logs", [])
 
@@ -372,10 +342,7 @@ if prompt:
                 with st.expander("Agent activity"):
                     st.markdown(activity)
 
-            # ------------------------------------------------
             # SAVE ASSISTANT RESPONSE
-            # ------------------------------------------------
-
             st.session_state.chat_display.append(
                 {
                     "role": "assistant",
@@ -385,9 +352,7 @@ if prompt:
                 }
             )
 
-            # ------------------------------------------------
             # SAVE SESSION DIAGNOSTICS
-            # ------------------------------------------------
 
             st.session_state.session_logs.append(
                 {
@@ -422,9 +387,7 @@ if prompt:
             )
 
 
-# ============================================================
 # SESSION DIAGNOSTICS
-# ============================================================
 
 if st.session_state.session_logs:
 
